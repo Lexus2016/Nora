@@ -2329,6 +2329,22 @@
         }
       }
     },
+    "An interrupted Trash operation has to be recovered before Nora can start anything new. Open Settings and press “Restore preserved Trash items” under “Trash reminders”.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прерванную операцию с корзиной нужно восстановить, прежде чем Nora начнёт что-то новое. Откройте Настройки и нажмите «Восстановить сохранённые объекты корзины» в разделе «Напоминания о корзине»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перервану операцію з кошиком потрібно відновити, перш ніж Nora почне щось нове. Відкрийте Налаштування й натисніть «Відновити збережені об’єкти кошика» в розділі «Нагадування про кошик»."
+          }
+        }
+      }
+    },
     "Another Nora operation is running. Try again when it finishes.": {
       "localizations": {
         "en": {
@@ -5385,6 +5401,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Шукаю всі файли…"
+          }
+        }
+      }
+    },
+    "Finish the Trash recovery first.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала завершите восстановление корзины."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спершу завершіть відновлення кошика."
           }
         }
       }

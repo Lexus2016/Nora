@@ -1036,6 +1036,8 @@
   "Trash size is unavailable. Check access and try again.": "Размер корзины недоступен. Проверьте доступ и повторите попытку.",
   "Another operation is using Trash. Wait until it finishes, then review again.": "Другая операция использует корзину. Дождитесь её завершения и проверьте снова.",
   "A Trash operation or recovery check is in progress. Try again when it finishes.": "Выполняется операция с корзиной или проверка восстановления. Повторите попытку после завершения.",
+  "An interrupted Trash operation has to be recovered before Nora can start anything new. Open Settings and press “Restore preserved Trash items” under “Trash reminders”.": "Прерванную операцию с корзиной нужно восстановить, прежде чем Nora начнёт что-то новое. Откройте Настройки и нажмите «Восстановить сохранённые объекты корзины» в разделе «Напоминания о корзине».",
+  "Finish the Trash recovery first.": "Сначала завершите восстановление корзины.",
   "An app update needs recovery before the Trash can be emptied.": "Перед очисткой корзины нужно восстановить прерванное обновление приложения.",
   "Another Nora operation is running. Try again when it finishes.": "Выполняется другая операция Nora. Повторите попытку после её завершения.",
   "%lld entries removed. Disk space reclaimed may differ from logical size.": {

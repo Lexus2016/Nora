@@ -168,6 +168,11 @@ final class AppModel {
     }
 
     static let trashBusyMessage = String(localized: "A Trash operation or recovery check is in progress. Try again when it finishes.")
+    static let trashRecoveryMessage = String(localized: "An interrupted Trash operation has to be recovered before Nora can start anything new. Open Settings and press “Restore preserved Trash items” under “Trash reminders”.")
+
+    /// Why `trash.blocksOtherMutations` refuses a command. Unfinished recovery is not "in progress":
+    /// nothing runs and waiting never ends it, so it names the way out instead of asking to retry.
+    var trashBlockMessage: String { trash.recoveryPending ? Self.trashRecoveryMessage : Self.trashBusyMessage }
 
     private var toolsBusy: Bool {
         tools.touchIDBusy || tools.updateBusy || tools.externalBusy || tools.externalCleaning
@@ -325,7 +330,7 @@ final class AppModel {
     /// Runs any command, streaming its output into the console. Throws `ProcessFailure` on a
     /// non-zero exit and `CancellationError` when its task was stopped.
     func stream(_ command: ShellCommand, environment: [String: String]) async throws {
-        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(Self.trashBusyMessage) }
+        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(trashBlockMessage) }
         let id = console.begin(command)
         do {
             for try await line in ProcessRunner.lines(URL(fileURLWithPath: command.executable), command.arguments, environment: environment) {
@@ -347,7 +352,7 @@ final class AppModel {
 
     /// Runs a Mole command in a PTY (prompts, same-tty sudo), mirroring the screen into the console.
     func runPTY(_ arguments: [String], sudo: Bool = false, environment: [String: String] = [:]) async throws -> PTYRun.Result {
-        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(Self.trashBusyMessage) }
+        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(trashBlockMessage) }
         guard let mole else { throw NoraError.moleMissing }
         var env = mole.environment(for: arguments).merging(userEnvironment) { $1 }.merging(environment) { $1 }
         if sudo { env = PrivilegeBroker.environment(env, askpass: askpassURL) }
@@ -376,7 +381,7 @@ final class AppModel {
         environment: [String: String] = [:],
         _ driver: @escaping @Sendable (PTYSession) throws -> T
     ) async throws -> (value: T, result: PTYRun.Result) {
-        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(Self.trashBusyMessage) }
+        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(trashBlockMessage) }
         guard let mole else { throw NoraError.moleMissing }
         var env = mole.environment(for: arguments).merging(userEnvironment) { $1 }.merging(environment) { $1 }
         if sudo { env = PrivilegeBroker.environment(env, askpass: askpassURL) }
@@ -403,7 +408,7 @@ final class AppModel {
     /// the session waits; `run` starts only if it returns without throwing.
     func runGated(check: [String], run: [String],
                   decide: @escaping @Sendable (_ output: String, _ status: Int32) throws -> Void) async throws -> PTYRun.Result {
-        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(Self.trashBusyMessage) }
+        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(trashBlockMessage) }
         guard let mole else { throw NoraError.moleMissing }
         // The check and the run share one environment, so they get the same limits.
         let env = PrivilegeBroker.environment(mole.environment(for: run).merging(userEnvironment) { $1 }, askpass: askpassURL)
@@ -434,7 +439,7 @@ final class AppModel {
 
     /// Runs a Mole command in pipe mode, streaming its output into the console as it arrives.
     func run(_ arguments: [String], environment: [String: String] = [:]) async throws -> CommandResult {
-        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(Self.trashBusyMessage) }
+        guard !trash.blocksOtherMutations else { throw NoraError.commandFailed(trashBlockMessage) }
         guard let mole else { throw NoraError.moleMissing }
         let id = console.begin(mole.command(arguments, environment: environment))
         let console = self.console

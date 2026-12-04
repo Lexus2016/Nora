@@ -261,7 +261,7 @@ private struct SpaceLens: View {
     var body: some View {
         ModuleScene(module: module, leading: .startOver(bindBackShortcut: false) { model.reset() },
                     orb: model.selectedEntries.isEmpty || model.loading ? nil : OrbAction(title: "Remove", destructive: true, action: {
-                        guard !app.trash.blocksOtherMutations else { model.error = AppModel.trashBusyMessage; return }
+                        guard !app.trash.blocksOtherMutations else { model.error = app.trashBlockMessage; return }
                         model.trashSelected()
                     })) {
             VStack(spacing: 14) {

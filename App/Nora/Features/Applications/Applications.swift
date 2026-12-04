@@ -309,7 +309,7 @@ final class AppsModel {
     /// decides the result, because the upgrade's exit status does not say which cask failed.
     /// Selected apps from a download follow, one at a time (see `replace`).
     func upgrade(_ app: AppModel) {
-        guard !app.trash.blocksOtherMutations else { updatesNote = AppModel.trashBusyMessage; askingToQuit = false; return }
+        guard !app.trash.blocksOtherMutations else { updatesNote = app.trashBlockMessage; askingToQuit = false; return }
         guard let path = Homebrew.executable() else { return }
         let tokens = selectedTokens
         let commands = tokens.compactMap { Homebrew.upgradeCommand(tokens: [$0], executable: path) }
@@ -523,7 +523,7 @@ final class AppsModel {
     func requestUninstall(_ app: AppModel, isOpen: (String) -> Bool = { OpenApps.running(at: $0) != nil }) {
         guard stage == .review, screen == .plans else { return }
         guard !app.trash.blocksOtherMutations else {
-            error = AppModel.trashBusyMessage
+            error = app.trashBlockMessage
             cancelRemovalQuit()
             return
         }
@@ -547,7 +547,7 @@ final class AppsModel {
 
     private func uninstall(_ app: AppModel, approvedToQuit: Set<String>) {
         guard stage == .review, screen == .plans, !plans.isEmpty else { return }
-        guard !app.trash.blocksOtherMutations else { error = AppModel.trashBusyMessage; return }
+        guard !app.trash.blocksOtherMutations else { error = app.trashBlockMessage; return }
         let ready = plans.filter { $0.error == nil && !$0.entries.isEmpty }
         runningUpdates = false
         stopRequested = false

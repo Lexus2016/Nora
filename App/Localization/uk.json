@@ -1036,6 +1036,8 @@
   "Trash size is unavailable. Check access and try again.": "Обсяг кошика недоступний. Перевірте доступ і повторіть спробу.",
   "Another operation is using Trash. Wait until it finishes, then review again.": "Інша операція використовує кошик. Дочекайтеся її завершення та перевірте знову.",
   "A Trash operation or recovery check is in progress. Try again when it finishes.": "Триває операція з кошиком або перевірка відновлення. Повторіть спробу після завершення.",
+  "An interrupted Trash operation has to be recovered before Nora can start anything new. Open Settings and press “Restore preserved Trash items” under “Trash reminders”.": "Перервану операцію з кошиком потрібно відновити, перш ніж Nora почне щось нове. Відкрийте Налаштування й натисніть «Відновити збережені об’єкти кошика» в розділі «Нагадування про кошик».",
+  "Finish the Trash recovery first.": "Спершу завершіть відновлення кошика.",
   "An app update needs recovery before the Trash can be emptied.": "Перед очищенням кошика потрібно відновити перерване оновлення програми.",
   "Another Nora operation is running. Try again when it finishes.": "Триває інша операція Nora. Повторіть спробу після її завершення.",
   "%lld entries removed. Disk space reclaimed may differ from logical size.": {

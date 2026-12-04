@@ -352,9 +352,19 @@ private struct SmartTile: View {
                     .font(.system(size: 12)).foregroundStyle(Palette.fg2).lineLimit(1).truncationMode(.middle)
             } else if let error = model.error(module, app) {
                 Text("Could not check").font(.system(size: 22, weight: .semibold))
-                Text(error).font(.system(size: 12)).foregroundStyle(Palette.warn).lineLimit(2).help(error)
-                if model.phase == .results {
-                    Button("Retry") { model.retry(module, app) }.buttonStyle(GlassButtonStyle())
+                if app.trash.recoveryPending {
+                    // Retry cannot succeed while Trash recovery is unfinished; the way out is in Settings.
+                    // The tile has room for two lines, so it is short here and the full text is the tooltip.
+                    Text("Finish the Trash recovery first.").font(.system(size: 12)).foregroundStyle(Palette.warn).lineLimit(2)
+                        .help(AppModel.trashRecoveryMessage)
+                    if model.phase == .results {
+                        Button("Settings…") { app.showSettings() }.buttonStyle(GlassButtonStyle())
+                    }
+                } else {
+                    Text(error).font(.system(size: 12)).foregroundStyle(Palette.warn).lineLimit(2).help(error)
+                    if model.phase == .results {
+                        Button("Retry") { model.retry(module, app) }.buttonStyle(GlassButtonStyle())
+                    }
                 }
             } else if stage == .done {
                 Text(model.headline(of: module, app)).font(.system(size: 18, weight: .semibold)).lineLimit(3)
