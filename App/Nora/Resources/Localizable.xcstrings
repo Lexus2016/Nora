@@ -7011,6 +7011,22 @@
         }
       }
     },
+    "Left out because they are in use: %@. Quit them and scan again to include them.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не учтено, потому что они используются: %@. Закройте их и просканируйте снова, чтобы включить их."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не враховано, бо вони використовуються: %@. Закрийте їх і скануйте знову, щоб їх включити."
+          }
+        }
+      }
+    },
     "Leftovers of removed apps": {
       "localizations": {
         "ru": {
@@ -7631,6 +7647,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пам’ять розподілена між багатьма дрібними процесами."
+          }
+        }
+      }
+    },
+    "Memory is tight, spread across many small processes.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Памяти мало, её занимает много мелких процессов."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам’яті мало, її займає багато дрібних процесів."
+          }
+        }
+      }
+    },
+    "Memory is tight. These apps hold the most:": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Памяти мало. Больше всего её держат эти приложения:"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пам’яті мало. Найбільше її тримають ці програми:"
           }
         }
       }

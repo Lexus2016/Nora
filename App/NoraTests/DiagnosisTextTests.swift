@@ -34,4 +34,31 @@ final class DiagnosisTextTests: XCTestCase {
         XCTAssertTrue(text.holders.isEmpty)
         XCTAssertEqual(text.lines.count, 1)
     }
+
+    /// Mole 1.74 and newer: the bottleneck shows its share after " · ", and the memory warning is one line
+    /// with the apps in it. Before this, the first stayed in English and the second never reached the screen.
+    func testMole174BottleneckAndMemoryWarningAreRewritten() {
+        let text = DiagnosisText.split([
+            "◎ Memory is tight · claude ×3 1.2GB · Docker 800MB",
+            "◎ Likely bottleneck: Spotlight indexing · ~188.4% CPU",
+        ])
+        XCTAssertEqual(text.holders.map(\.name), ["claude ×3", "Docker"])
+        XCTAssertEqual(text.lines.count, 2)
+        XCTAssertFalse(text.lines.contains { $0.contains("Likely bottleneck") || $0.contains(" · ") })
+        let share = (188.4).formatted(.number.precision(.fractionLength(0...1)))
+        XCTAssertTrue(text.lines[1].contains(share), "the share is in the reader's notation")
+        XCTAssertEqual(text.lines[0], String(localized: "Memory is tight. These apps hold the most:"))
+    }
+
+    func testMemoryWarningWithoutNamedAppsSaysItIsSpread() {
+        let text = DiagnosisText.split(["◎ Memory is tight, spread across many small processes"])
+        XCTAssertTrue(text.holders.isEmpty)
+        XCTAssertEqual(text.lines, [String(localized: "Memory is tight, spread across many small processes.")])
+    }
+
+    func testEarlierBottleneckWordingStillWorks() {
+        let text = DiagnosisText.split(["◎ Likely bottleneck: Spotlight indexing (~12.5% CPU sustained)"])
+        XCTAssertFalse(text.lines[0].contains("Likely bottleneck"))
+        XCTAssertTrue(text.lines[0].contains((12.5).formatted(.number.precision(.fractionLength(0...1)))))
+    }
 }

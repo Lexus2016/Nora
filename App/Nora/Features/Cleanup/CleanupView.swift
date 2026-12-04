@@ -121,6 +121,13 @@ private struct CleanupNotes: View {
                         Button("Open settings") { Permissions.openFullDiskAccess() }.buttonStyle(.link)
                     }
                 }
+                if !model.skippedFamilies.isEmpty {
+                    HStack {
+                        Notice(text: String(localized: "Left out because they are in use: \(model.skippedFamilies.joined(separator: ", ")). Quit them and scan again to include them."),
+                               symbol: "exclamationmark.circle")
+                        Button("Scan again") { model.scan(app) }.buttonStyle(.link)
+                    }
+                }
                 if model.hasSkippedChecks {
                     HStack {
                         if model.skippedChecksRepeated {

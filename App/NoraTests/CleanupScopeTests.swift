@@ -70,4 +70,15 @@ final class CleanupScopeTests: XCTestCase {
         XCTAssertFalse(model.scope(to: "Browsers"), "nothing ticked in the category means nothing to clean")
         XCTAssertTrue(model.protectedPaths.contains("/Users/u/Library/Caches/Browser/GPUCache"))
     }
+
+    /// Mole 1.74 and newer name the families a preview left out because their app was running. The list
+    /// says nothing about them, so the review has to say so too.
+    func testSkippedFamiliesComeFromThePreviewAndClearWithIt() {
+        let model = CleanupModel()
+        XCTAssertTrue(model.skippedFamilies.isEmpty)
+        model.present(CleanPreview.parse(cleanList: "", stdout: "Skipped in this preview · Xcode, Simulator"))
+        XCTAssertEqual(model.skippedFamilies, ["Xcode", "Simulator"])
+        model.present(CleanPreview.parse(cleanList: "", stdout: "Dry run complete"))
+        XCTAssertTrue(model.skippedFamilies.isEmpty)
+    }
 }

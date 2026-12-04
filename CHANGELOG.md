@@ -2,19 +2,25 @@
 
 Changes to the Nora app, newest first. Work that is merged but not released yet goes under **Unreleased**; at release time it becomes the next version's section and its release notes.
 
-## Unreleased
+## 1.5.0 (2026-12-04)
 
 ### Added
 - Tools has a new "Startup items" card with a list of the services that start by themselves: the launchd plists in `~/Library/LaunchAgents`, `/Library/LaunchAgents` and `/Library/LaunchDaemons`, each with the command that starts it, a "Running" mark and a warning when the Security audit would flag it. Agents have a switch. Off runs `launchctl disable gui/<uid>/<label>` and then stops the job that is loaded; on runs `launchctl enable`, and the agent starts at the next login. The plist is never moved or edited, and what the switch shows is read back from launchd after the change. Apple's own items (`com.apple.*`, `/System`), files without a `Label` and system daemons (they need administrator rights) are listed without a switch, with the reason. Login Items added in System Settings cannot be read by other apps, so the page has a button that opens that list.
+- Cleanup tells you which families Mole left out of the review because their app is running. Mole 1.74 and newer end `mo clean --dry-run` with `Skipped in this preview · Xcode, Clang, …`; a notice under the headline now names them and offers "Scan again", so a list without those caches is not read as the whole picture.
 
 ### Fixed
 - When a Trash recovery was left unfinished, every scan (all four Smart Care tiles, Cleanup and the other modules) failed with "A Trash operation or recovery check is in progress. Try again when it finishes." Nothing was in progress and waiting never helped. The message now says that an interrupted Trash operation has to be recovered first and names the way out (Settings → Trash reminders → "Restore preserved Trash items"), and a Smart Care tile shows a Settings button instead of a Retry that could not succeed.
+- Removing an app works with Mole 1.74 and newer again. Mole 1.74 prints sizes in the removal plan after `·` instead of `,`, leaves out a size of 0, and moves the "press D" hint onto the "Personal data …" heading. Nora's strict plan reader took the app's own line (`Name · 315KB`) for a different app and refused every removal with "could not be read". Older Nora versions still refuse to remove an app with Mole 1.74 or newer.
+- Performance shows Mole's memory warning again. Mole 1.74 prints `Memory is tight · <apps>` above the "Performance diagnosis" header, where Nora's reader dropped it; the warning and the apps that hold the most memory are shown, and the bottleneck line (`Likely bottleneck: Spotlight indexing · ~188.4% CPU`) is translated again instead of staying in English.
 
 ### Додано
 - В «Інструментах» з’явилася картка «Автозапуск» зі списком служб, що стартують самі: plist-и launchd у `~/Library/LaunchAgents`, `/Library/LaunchAgents` і `/Library/LaunchDaemons`; для кожної видно команду запуску, позначку «Виконується» і попередження, якщо аудит «Безпеки» її позначив би. Агенти мають перемикач. Вимкнення виконує `launchctl disable gui/<uid>/<label>` і зупиняє завантажену службу; увімкнення виконує `launchctl enable`, і агент запуститься під час наступного входу. Plist ніколи не переміщується й не редагується, а стан після зміни читається назад із launchd. Власні елементи Apple (`com.apple.*`, `/System`), файли без `Label` і системні демони (потрібні права адміністратора) показано без перемикача, з поясненням. Об’єкти входу, додані в Системних параметрах, інші програми прочитати не можуть, тож на сторінці є кнопка, що відкриває цей список.
+- «Очищення» каже, які родини Mole не включив у перегляд, бо їхня програма запущена. Mole 1.74 і новіші завершують `mo clean --dry-run` рядком `Skipped in this preview · Xcode, Clang, …`; тепер примітка під заголовком називає їх і пропонує «Сканувати знову», тож список без цих кешів не сприймається як повна картина.
 
 ### Виправлено
 - Коли відновлення Кошика лишалося незавершеним, усі скани (усі чотири плитки Smart Care, «Очищення» та інші модулі) завершувалися повідомленням «Триває операція з кошиком або перевірка відновлення. Повторіть спробу після завершення». Нічого не тривало, і очікування не допомагало. Тепер повідомлення каже, що перервану операцію з кошиком треба спершу відновити, і називає вихід (Налаштування → «Нагадування про кошик» → «Відновити збережені об’єкти кошика»), а плитка Smart Care показує кнопку «Налаштування…» замість «Повторити», яка не могла спрацювати.
+- Видалення програм знову працює з Mole 1.74 і новішими. Mole 1.74 друкує розміри в плані видалення після `·` замість `,`, не друкує нульовий розмір і переносить підказку «press D» на заголовок «Personal data …». Суворий читач плану Nora сприймав рядок самої програми (`Назва · 315KB`) за іншу програму й відхиляв кожне видалення з «не вдалося прочитати». Старіші версії Nora, як і раніше, відмовляються видаляти програму з Mole 1.74 чи новішим.
+- «Швидкодія» знову показує попередження Mole про пам’ять. Mole 1.74 друкує `Memory is tight · <програми>` над заголовком «Performance diagnosis», де читач Nora його відкидав; тепер видно попередження й програми, що тримають найбільше пам’яті, а рядок про вузьке місце (`Likely bottleneck: Spotlight indexing · ~188.4% CPU`) знову перекладено, а не лишено англійською.
 
 ## 1.4.0 (2026-11-17)
 

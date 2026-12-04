@@ -19,7 +19,14 @@ enum DiagnosisText {
         for raw in diagnosis {
             let line = raw.trimmingCharacters(in: .whitespaces)
             guard !line.isEmpty else { continue }
-            if !icons.contains(where: line.hasPrefix), let holder = holder(line) { holders.append(holder) } else { lines.append(localize(line)) }
+            if let memory = memoryWarning(line) {
+                lines.append(memory.text)
+                holders.append(contentsOf: memory.holders)
+            } else if !icons.contains(where: line.hasPrefix), let holder = holder(line) {
+                holders.append(holder)
+            } else {
+                lines.append(localize(line))
+            }
         }
         return (lines, holders)
     }
@@ -28,8 +35,11 @@ enum DiagnosisText {
         var line = raw.trimmingCharacters(in: .whitespaces)
         for icon in icons where line.hasPrefix(icon) { line.removeFirst(icon.count) }
         if let fixed = fixed[line] { return fixed }
-        if let m = line.firstMatch(of: #/^Likely bottleneck: (.+) \(~([\d.]+)% CPU sustained\)$/#) {
-            return String(localized: "Likely cause: \(family(String(m.1))), about \(num(m.2))% of the processor for a long time")
+        // Mole 1.74 and newer print "Likely bottleneck: Spotlight indexing · ~188.4% CPU"; earlier ones
+        // "Likely bottleneck: Spotlight indexing (~188.4% CPU sustained)".
+        if let m = line.firstMatch(of: #/^Likely bottleneck: (.+?)(?: · ~([\d.]+)% CPU| \(~([\d.]+)% CPU sustained\))$/#) {
+            let percent = m.2 ?? m.3 ?? ""
+            return String(localized: "Likely cause: \(family(String(m.1))), about \(num(percent))% of the processor for a long time")
         }
         if let m = line.firstMatch(of: #/^Memory pressure: swap (\S+) of (\S+) used \((\d+)%\), (\d+)% free$/#) {
             return String(localized: "Memory is tight: swap \(size(m.1)) of \(size(m.2)) in use (\(num(m.3))%), \(num(m.4))% of memory free")
@@ -60,6 +70,22 @@ enum DiagnosisText {
             return "\(family(String(m.1))) ~\(num(m.2))%"
         }
         return line
+    }
+
+    /// Mole 1.74 and newer: "Memory is tight · claude ×3 1.2GB · Docker 800MB", or "Memory is tight, spread across
+    /// many small processes". The apps come out as holders, so the card shows them as it did for older Mole.
+    static func memoryWarning(_ raw: String) -> (text: String, holders: [Holder])? {
+        var line = raw.trimmingCharacters(in: .whitespaces)
+        for icon in icons where line.hasPrefix(icon) { line.removeFirst(icon.count) }
+        guard line.hasPrefix("Memory is tight") else { return nil }
+        let parts = line.components(separatedBy: " · ")
+        let holders = parts.dropFirst().compactMap { item -> Holder? in
+            guard let m = item.firstMatch(of: #/^(.+?)(?: ×(\d+))? ([\d.]+(?:B|KB|MB|GB|TB))$/#),
+                  MoleSize.parse(String(m.3)) != nil else { return nil }
+            return Holder(name: m.2.map { "\(m.1) ×\($0)" } ?? String(m.1), size: size(m.3))
+        }
+        return (holders.isEmpty ? String(localized: "Memory is tight, spread across many small processes.")
+                                : String(localized: "Memory is tight. These apps hold the most:"), holders)
     }
 
     /// `name<padding>size` rows under the memory finding. Long reverse-DNS names arrive cut from

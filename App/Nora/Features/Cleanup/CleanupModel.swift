@@ -38,6 +38,9 @@ final class CleanupModel {
     /// console.
     var needsFullDiskAccess: Bool { preview?.notes.contains { $0.kind == .permission } ?? false }
     var hasSkippedChecks: Bool { preview?.notes.contains { $0.kind == .incomplete } ?? false }
+    /// Families Mole left out of this preview because their app was running (Mole 1.74 and newer). What
+    /// is listed says nothing about them, so the user is told instead of reading the list as complete.
+    var skippedFamilies: [String] { preview?.skippedFamilies ?? [] }
     /// The last scan skipped the same places as the one before it. They will be skipped every time on
     /// this Mac (an app that is always running, a folder that is always slow), so another scan cannot
     /// help and the offer to scan again is withdrawn.

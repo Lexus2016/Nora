@@ -1091,5 +1091,8 @@
   "Your agents": "Ваші агенти",
   "launchctl could not change %@. %@": "launchctl не зміг змінити %@. %@",
   "launchctl did not confirm the change for %@. The console has the output.": "launchctl не підтвердив зміну для %@. Вивід є в консолі.",
-  "Installed for every user. A switch here applies to your account only.": "Встановлені для всіх користувачів. Перемикач тут діє лише для вашого облікового запису."
+  "Installed for every user. A switch here applies to your account only.": "Встановлені для всіх користувачів. Перемикач тут діє лише для вашого облікового запису.",
+  "Left out because they are in use: %@. Quit them and scan again to include them.": "Не враховано, бо вони використовуються: %@. Закрийте їх і скануйте знову, щоб їх включити.",
+  "Memory is tight, spread across many small processes.": "Пам’яті мало, її займає багато дрібних процесів.",
+  "Memory is tight. These apps hold the most:": "Пам’яті мало. Найбільше її тримають ці програми:"
 }

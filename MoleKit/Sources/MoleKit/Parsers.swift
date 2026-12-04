@@ -78,6 +78,9 @@ public struct CleanPreview: Sendable {
     public var needsSudoForSystem: Bool
     /// Aggregate file count from Mole, NOT the number of path rows (folders can contain files).
     public var reportedItemCount: Int? = nil
+    /// Families Mole left out of the preview because their app was running ("Skipped in this preview ·
+    /// Xcode, Clang, Codex, Simulator", Mole 1.74 and newer). Items of these are not in the list.
+    public var skippedFamilies: [String] = []
     public var unparsedRows: [String] = []
     public var isComplete = false
 
@@ -160,9 +163,16 @@ public struct CleanPreview: Sendable {
         // must not replace the footer's count.
         var footerCount: Int?
         var looseCount: Int?
+        var skippedFamilies: [String] = []
+        let skippedPrefix = "Skipped in this preview · "
         for raw in stdout.split(separator: "\n") {
             let line = ANSIText.strip(String(raw)).trimmingCharacters(in: .whitespaces)
             if line.hasPrefix("➤ ") { current = String(line.dropFirst(2)); continue }
+            if line.hasPrefix(skippedPrefix) {
+                skippedFamilies = line.dropFirst(skippedPrefix.count).components(separatedBy: ", ")
+                    .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                continue
+            }
             if line.hasPrefix("◎ ") || line.hasPrefix("⊙ ") {
                 let text = String(line.dropFirst(2))
                 if text.localizedCaseInsensitiveContains("need sudo") { needsSudo = true }
@@ -184,7 +194,7 @@ public struct CleanPreview: Sendable {
             }
         }
         return CleanPreview(items: items, notes: notes, potentialSize: potential, needsSudoForSystem: needsSudo,
-                            reportedItemCount: footerCount ?? looseCount, unparsedRows: unparsed)
+                            reportedItemCount: footerCount ?? looseCount, skippedFamilies: skippedFamilies, unparsedRows: unparsed)
     }
 }
 
@@ -265,6 +275,10 @@ public struct OptimizeReport: Sendable {
         var lines: [String] = []
         var inDiagnosis = false
         var inSummary = false
+        // Mole 1.74 prints "◎ Memory is tight · name ×3 1.2GB · …" under the System line, ahead of the
+        // "Performance diagnosis" header, so it belongs to no section. Earlier versions put their memory
+        // finding inside the diagnosis; either way it is the first finding.
+        var memoryWarning: String?
 
         func flush() {
             if let title { tasks.append(Task(title: title, lines: lines, outcome: classify(lines))) }
@@ -279,9 +293,11 @@ public struct OptimizeReport: Sendable {
             if line == "Performance diagnosis" { inDiagnosis = true; continue }
             if line.hasPrefix("➤ ") { flush(); inDiagnosis = false; title = String(line.dropFirst(2)); continue }
             guard !line.isEmpty else { continue }
+            if !inDiagnosis, title == nil, line.hasPrefix("◎ Memory is tight") { memoryWarning = line; continue }
             if inDiagnosis { diagnosis.append(line) } else if title != nil { lines.append(line) }
         }
         flush()
+        if let memoryWarning { diagnosis.insert(memoryWarning, at: 0) }
         return OptimizeReport(diagnosis: diagnosis, tasks: tasks, summary: summary)
     }
 

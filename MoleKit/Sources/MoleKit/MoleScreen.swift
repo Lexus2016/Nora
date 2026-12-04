@@ -66,17 +66,26 @@ struct RemovalList: Equatable {
         guard let prompt = rest.last, prompt.hasPrefix("➤"), rest.filter({ $0.hasPrefix("➤") }).count == 1 else { return nil }
         var inPersonalData = false
         var sawDataControl = false
+        // Mole 1.74 and newer put the key hint on the first personal-data heading ("Personal data kept,
+        // press D to choose:") instead of a line of its own, so paths still follow it.
+        // Mole 1.74 і новіші ставлять підказку клавіші на перший заголовок особистих даних, тож шляхи
+        // йдуть і після неї.
+        var sawDataHint = false
         var inSelectedData = false
         var sawSelectedData = false
         var selectedDataCount = 0
         for line in rest.dropLast() {
-            if allowingPersonalData && line == "Personal data to remove:" && !sawSelectedData && !inPersonalData && !sawDataControl {
+            if allowingPersonalData && Self.removeHeadings.contains(line) && !sawSelectedData && !inPersonalData && !sawDataControl
+                && !(line == Self.removeHintHeading && sawDataHint) {
                 inSelectedData = true
                 sawSelectedData = true
-            } else if allowingPersonalData && line == "Personal data kept:" && !inPersonalData && !sawDataControl {
+                sawDataHint = sawDataHint || line == Self.removeHintHeading
+            } else if allowingPersonalData && Self.keptHeadings.contains(line) && !inPersonalData && !sawDataControl
+                && !(line == Self.keptHintHeading && sawDataHint) {
                 inPersonalData = true
                 inSelectedData = false
-            } else if allowingPersonalData && line == "D choose personal data" && !sawDataControl {
+                sawDataHint = sawDataHint || line == Self.keptHintHeading
+            } else if allowingPersonalData && line == "D choose personal data" && !sawDataControl && !sawDataHint {
                 sawDataControl = true
             } else if sawDataControl {
                 return nil
@@ -105,21 +114,33 @@ struct RemovalList: Equatable {
                 return nil
             }
         }
-        guard !inPersonalData || (!personalData.isEmpty && sawDataControl),
-              !sawSelectedData || (selectedDataCount > 0 && sawDataControl),
+        guard !inPersonalData || (!personalData.isEmpty && (sawDataControl || sawDataHint)),
+              !sawSelectedData || (selectedDataCount > 0 && (sawDataControl || sawDataHint)),
               Set(personalData).count == personalData.count,
               Set(entries).isDisjoint(with: personalData) else { return nil }
     }
 
     /// Mole 1.72 prefixes these rows with its warning icon (`◎` in 1.72).
     /// Mole 1.72 позначає ці рядки іконкою попередження (`◎` у 1.72).
+    static let removeHintHeading = "Personal data to remove, press D to choose:"
+    static let keptHintHeading = "Personal data kept, press D to choose:"
+    static let removeHeadings: Set = ["Personal data to remove:", removeHintHeading]
+    static let keptHeadings: Set = ["Personal data kept:", keptHintHeading]
+
     static let reviewOnlyPrefix = "◎ Review only: "
     static let systemPrefix = "◎ System: "
 
+    /// Mole prints a size after a path or app name: ` , 8KB` up to 1.72, ` · 8KB` from 1.74 (and nothing
+    /// for a size of 0). Only a tail that reads as a size is cut, so a name that merely contains a comma
+    /// or a dot stays whole.
+    /// Mole друкує розмір після шляху чи назви: ` , 8KB` до 1.72, ` · 8KB` з 1.74 (а для нуля нічого).
+    /// Відрізається лише хвіст, схожий на розмір, тож назва з комою чи крапкою лишається цілою.
     private static func stripSize(_ text: Substring) -> String {
-        guard let comma = text.range(of: " , ", options: .backwards) ?? text.range(of: ", ", options: .backwards) else {
+        let cut = [" · ", " , ", ", "].compactMap { text.range(of: $0, options: .backwards) }
+            .max { $0.lowerBound < $1.lowerBound }
+        guard let cut, MoleSize.parse(text[cut.upperBound...].trimmingCharacters(in: .whitespaces)) != nil else {
             return String(text)
         }
-        return text[..<comma.lowerBound].trimmingCharacters(in: .whitespaces)
+        return text[..<cut.lowerBound].trimmingCharacters(in: .whitespaces)
     }
 }
