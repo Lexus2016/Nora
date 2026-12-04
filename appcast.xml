@@ -3,6 +3,33 @@
     <channel>
         <title>Nora</title>
         <item>
+            <title>1.5.0</title>
+            <pubDate>Fri, 04 Dec 2026 14:06:19 +0100</pubDate>
+            <link>https://github.com/Lexus2016/Nora</link>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[### Added
+- Tools has a new "Startup items" card with a list of the services that start by themselves: the launchd plists in `~/Library/LaunchAgents`, `/Library/LaunchAgents` and `/Library/LaunchDaemons`, each with the command that starts it, a "Running" mark and a warning when the Security audit would flag it. Agents have a switch. Off runs `launchctl disable gui/<uid>/<label>` and then stops the job that is loaded; on runs `launchctl enable`, and the agent starts at the next login. The plist is never moved or edited, and what the switch shows is read back from launchd after the change. Apple's own items (`com.apple.*`, `/System`), files without a `Label` and system daemons (they need administrator rights) are listed without a switch, with the reason. Login Items added in System Settings cannot be read by other apps, so the page has a button that opens that list.
+- Cleanup tells you which families Mole left out of the review because their app is running. Mole 1.74 and newer end `mo clean --dry-run` with `Skipped in this preview · Xcode, Clang, …`; a notice under the headline now names them and offers "Scan again", so a list without those caches is not read as the whole picture.
+
+### Fixed
+- When a Trash recovery was left unfinished, every scan (all four Smart Care tiles, Cleanup and the other modules) failed with "A Trash operation or recovery check is in progress. Try again when it finishes." Nothing was in progress and waiting never helped. The message now says that an interrupted Trash operation has to be recovered first and names the way out (Settings → Trash reminders → "Restore preserved Trash items"), and a Smart Care tile shows a Settings button instead of a Retry that could not succeed.
+- Removing an app works with Mole 1.74 and newer again. Mole 1.74 prints sizes in the removal plan after `·` instead of `,`, leaves out a size of 0, and moves the "press D" hint onto the "Personal data …" heading. Nora's strict plan reader took the app's own line (`Name · 315KB`) for a different app and refused every removal with "could not be read". Older Nora versions still refuse to remove an app with Mole 1.74 or newer.
+- Performance shows Mole's memory warning again. Mole 1.74 prints `Memory is tight · <apps>` above the "Performance diagnosis" header, where Nora's reader dropped it; the warning and the apps that hold the most memory are shown, and the bottleneck line (`Likely bottleneck: Spotlight indexing · ~188.4% CPU`) is translated again instead of staying in English.
+
+### Додано
+- В «Інструментах» з’явилася картка «Автозапуск» зі списком служб, що стартують самі: plist-и launchd у `~/Library/LaunchAgents`, `/Library/LaunchAgents` і `/Library/LaunchDaemons`; для кожної видно команду запуску, позначку «Виконується» і попередження, якщо аудит «Безпеки» її позначив би. Агенти мають перемикач. Вимкнення виконує `launchctl disable gui/<uid>/<label>` і зупиняє завантажену службу; увімкнення виконує `launchctl enable`, і агент запуститься під час наступного входу. Plist ніколи не переміщується й не редагується, а стан після зміни читається назад із launchd. Власні елементи Apple (`com.apple.*`, `/System`), файли без `Label` і системні демони (потрібні права адміністратора) показано без перемикача, з поясненням. Об’єкти входу, додані в Системних параметрах, інші програми прочитати не можуть, тож на сторінці є кнопка, що відкриває цей список.
+- «Очищення» каже, які родини Mole не включив у перегляд, бо їхня програма запущена. Mole 1.74 і новіші завершують `mo clean --dry-run` рядком `Skipped in this preview · Xcode, Clang, …`; тепер примітка під заголовком називає їх і пропонує «Сканувати знову», тож список без цих кешів не сприймається як повна картина.
+
+### Виправлено
+- Коли відновлення Кошика лишалося незавершеним, усі скани (усі чотири плитки Smart Care, «Очищення» та інші модулі) завершувалися повідомленням «Триває операція з кошиком або перевірка відновлення. Повторіть спробу після завершення». Нічого не тривало, і очікування не допомагало. Тепер повідомлення каже, що перервану операцію з кошиком треба спершу відновити, і називає вихід (Налаштування → «Нагадування про кошик» → «Відновити збережені об’єкти кошика»), а плитка Smart Care показує кнопку «Налаштування…» замість «Повторити», яка не могла спрацювати.
+- Видалення програм знову працює з Mole 1.74 і новішими. Mole 1.74 друкує розміри в плані видалення після `·` замість `,`, не друкує нульовий розмір і переносить підказку «press D» на заголовок «Personal data …». Суворий читач плану Nora сприймав рядок самої програми (`Назва · 315KB`) за іншу програму й відхиляв кожне видалення з «не вдалося прочитати». Старіші версії Nora, як і раніше, відмовляються видаляти програму з Mole 1.74 чи новішим.
+- «Швидкодія» знову показує попередження Mole про пам’ять. Mole 1.74 друкує `Memory is tight · <програми>` над заголовком «Performance diagnosis», де читач Nora його відкидав; тепер видно попередження й програми, що тримають найбільше пам’яті, а рядок про вузьке місце (`Likely bottleneck: Spotlight indexing · ~188.4% CPU`) знову перекладено, а не лишено англійською.
+]]></description>
+            <enclosure url="https://github.com/Lexus2016/Nora/releases/download/v1.5.0/Nora-1.5.0.dmg" length="8108365" type="application/octet-stream" sparkle:edSignature="t64xQOXQAvPu3m6SjNVVVnJoMLPJKbpgwlsieO6KKq9+WWsvfFe3SktIbSetQ7U5Kf1ODN73Anyc6x+RSWgqCg=="/>
+        </item>
+        <item>
             <title>1.4.0</title>
             <pubDate>Tue, 17 Nov 2026 21:07:08 +0100</pubDate>
             <link>https://github.com/Lexus2016/Nora</link>
@@ -63,33 +90,6 @@
 - Очищення показує лише те, з чим можна щось зробити. Сирі примітки Mole, написані для термінала («run brew cleanup --dry-run manually») і про теки, яких Nora не чистить (Docker, Lima, знімки Time Machine, емулятори Android), прибрано з екрана; вони лишаються в консолі. Відсутній повний доступ до диска показується одним зрозумілим повідомленням із кнопкою відкрити налаштування, а місця, які Mole не зміг перевірити, — одним повідомленням із кнопкою «Сканувати ще раз». Якщо повторне сканування знову пропускає ті самі місця, кнопку «Сканувати ще раз» замінює спокійне пояснення, що ці місця на цьому Mac перевірити не вдається, тож кнопка не обіцяє виправлення, якого не буде. Повторне сканування пропонується лише для приміток про час або доступність («timed out», «unavailable»); інші попередження Mole лишаються в консолі.
 ]]></description>
             <enclosure url="https://github.com/Lexus2016/Nora/releases/download/v1.3.4/Nora-1.3.4.dmg" length="7942559" type="application/octet-stream" sparkle:edSignature="K//cgtVqkfJmeDYbEpYUsTV+lWRabegmkPx7oEQrRYRB6KP2o4W40HMyfVOuSTtchGp3BM7Av26E3R5aizMGDQ=="/>
-        </item>
-        <item>
-            <title>1.3.3</title>
-            <pubDate>Mon, 26 Oct 2026 09:25:38 +0100</pubDate>
-            <link>https://github.com/Lexus2016/Nora</link>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>1.3.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[### Fixed
-- Installer review now shows every same-named copy as a separate row, without blank gaps, and each checkbox works independently. Previously, files sharing a name and source label reused the same row identity.
-- Installer confirmation now accepts repeated full filenames when they correspond to individually verified selected files. Changed counts, unexpected files, ambiguous truncated names and ambiguous menu rows still stop removal before confirmation.
-- Mole 1.64's explicit successful empty-installer result is now recognized instead of being reported as a failed scan.
-- App removal supports Mole 1.64's single confirmation as well as the earlier two-step flow. The matched app and full file plan are still checked before confirming; preview cancels without removing files.
-
-### Changed
-- The verified official Mole installer is pinned to 1.64.0, with its SHA-256 checked against both official raw and API downloads. Files selected in Nora's Installers section continue to go to the Trash.
-
-### Виправлено
-- Перегляд інсталяторів показує кожну однойменну копію окремим рядком, без порожніх проміжків; кожна позначка вибору працює незалежно. Раніше файли з однаковими назвою та позначкою джерела отримували спільний номер рядка.
-- Підтвердження видалення інсталяторів приймає повторні повні назви, якщо вони відповідають окремо перевіреним вибраним файлам. Інша кількість, зайві файли, неоднозначні обрізані назви й неоднозначні рядки меню й далі зупиняють видалення до підтвердження.
-- Явне повідомлення Mole 1.64 про успішне сканування без інсталяторів тепер розпізнається, замість помилки сканування.
-- Видалення програм підтримує єдине підтвердження Mole 1.64 та попередній порядок із двома запитаннями. Назва програми й повний список файлів перевіряються до підтвердження; попередній перегляд завершується скасуванням без видалення.
-
-### Змінено
-- Перевірений офіційний інсталятор Mole оновлено до 1.64.0; його SHA-256 звірено з обома офіційними способами отримання файлу. Вибрані в розділі «Інсталятори» файли й далі переміщуються до Кошика.
-]]></description>
-            <enclosure url="https://github.com/Lexus2016/Nora/releases/download/v1.3.3/Nora-1.3.3.dmg" length="7931793" type="application/octet-stream" sparkle:edSignature="ek/RUqIclFQOSb4cVaBlKlyUj5me8lQPetCqPlqoTnKTKsTLkbKizUHgBtmUDRIP3R8Jdtlj8uQYPf09ZCzuAg=="/>
         </item>
     </channel>
 </rss>
