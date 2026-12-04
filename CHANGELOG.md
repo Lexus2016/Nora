@@ -2,6 +2,20 @@
 
 Changes to the Nora app, newest first. Work that is merged but not released yet goes under **Unreleased**; at release time it becomes the next version's section and its release notes.
 
+## Unreleased
+
+### Added
+- Tools has a new "Startup items" card with a list of the services that start by themselves: the launchd plists in `~/Library/LaunchAgents`, `/Library/LaunchAgents` and `/Library/LaunchDaemons`, each with the command that starts it, a "Running" mark and a warning when the Security audit would flag it. Agents have a switch. Off runs `launchctl disable gui/<uid>/<label>` and then stops the job that is loaded; on runs `launchctl enable`, and the agent starts at the next login. The plist is never moved or edited, and what the switch shows is read back from launchd after the change. Apple's own items (`com.apple.*`, `/System`), files without a `Label` and system daemons (they need administrator rights) are listed without a switch, with the reason. Login Items added in System Settings cannot be read by other apps, so the page has a button that opens that list.
+
+### Fixed
+- When a Trash recovery was left unfinished, every scan (all four Smart Care tiles, Cleanup and the other modules) failed with "A Trash operation or recovery check is in progress. Try again when it finishes." Nothing was in progress and waiting never helped. The message now says that an interrupted Trash operation has to be recovered first and names the way out (Settings → Trash reminders → "Restore preserved Trash items"), and a Smart Care tile shows a Settings button instead of a Retry that could not succeed.
+
+### Додано
+- В «Інструментах» з’явилася картка «Автозапуск» зі списком служб, що стартують самі: plist-и launchd у `~/Library/LaunchAgents`, `/Library/LaunchAgents` і `/Library/LaunchDaemons`; для кожної видно команду запуску, позначку «Виконується» і попередження, якщо аудит «Безпеки» її позначив би. Агенти мають перемикач. Вимкнення виконує `launchctl disable gui/<uid>/<label>` і зупиняє завантажену службу; увімкнення виконує `launchctl enable`, і агент запуститься під час наступного входу. Plist ніколи не переміщується й не редагується, а стан після зміни читається назад із launchd. Власні елементи Apple (`com.apple.*`, `/System`), файли без `Label` і системні демони (потрібні права адміністратора) показано без перемикача, з поясненням. Об’єкти входу, додані в Системних параметрах, інші програми прочитати не можуть, тож на сторінці є кнопка, що відкриває цей список.
+
+### Виправлено
+- Коли відновлення Кошика лишалося незавершеним, усі скани (усі чотири плитки Smart Care, «Очищення» та інші модулі) завершувалися повідомленням «Триває операція з кошиком або перевірка відновлення. Повторіть спробу після завершення». Нічого не тривало, і очікування не допомагало. Тепер повідомлення каже, що перервану операцію з кошиком треба спершу відновити, і називає вихід (Налаштування → «Нагадування про кошик» → «Відновити збережені об’єкти кошика»), а плитка Smart Care показує кнопку «Налаштування…» замість «Повторити», яка не могла спрацювати.
+
 ## 1.4.0 (2026-11-17)
 
 ### Added

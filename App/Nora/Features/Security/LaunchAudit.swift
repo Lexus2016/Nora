@@ -18,6 +18,10 @@ struct LaunchItem: Identifiable, Equatable, Sendable {
     let binaryExists: Bool
     /// Nil when there is no program or the binary is missing.
     let signature: CodeSignature?
+    /// False when the plist has no `Label` and `label` is its file name: launchctl does not know that name.
+    var labelFromPlist = true
+    /// The plist's own `Disabled` key. A launchd override (`launchctl disable`) wins over it.
+    var disabledInPlist = false
 
     var commandLine: String {
         ((program.map { [$0] } ?? []) + arguments).joined(separator: " ")
@@ -95,7 +99,8 @@ enum LaunchAudit {
         }
         let arguments = dictionary["ProgramArguments"] as? [String] ?? []
         let program = (dictionary["Program"] as? String) ?? arguments.first
-        let label = (dictionary["Label"] as? String) ?? plist.deletingPathExtension().lastPathComponent
+        let declaredLabel = (dictionary["Label"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        let label = declaredLabel ?? plist.deletingPathExtension().lastPathComponent
         let keepAlive: Bool
         if let flag = dictionary["KeepAlive"] as? Bool {
             keepAlive = flag
@@ -110,7 +115,8 @@ enum LaunchAudit {
         }
         return LaunchItem(label: label, plistPath: plist.path, scope: scope, program: program, arguments: arguments,
                           runAtLoad: dictionary["RunAtLoad"] as? Bool ?? false, keepAlive: keepAlive,
-                          binaryExists: binaryExists, signature: signature)
+                          binaryExists: binaryExists, signature: signature,
+                          labelFromPlist: declaredLabel != nil, disabledInPlist: dictionary["Disabled"] as? Bool ?? false)
     }
 
     /// Apple's script interpreters: signed by Apple, but they run whatever they are given.

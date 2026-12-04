@@ -290,8 +290,18 @@ struct ToolsView: View {
     @Environment(AppModel.self) private var app
     private var model: ToolsModel { app.tools }
     private let module = Module.tools
+    @State private var startup = StartupModel()
+    @State private var showStartup = false
 
     var body: some View {
+        if showStartup {
+            StartupItemsList(model: startup) { showStartup = false }
+        } else {
+            tools
+        }
+    }
+
+    private var tools: some View {
         ModuleScene(module: module) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -307,6 +317,7 @@ struct ToolsView: View {
                         moleUpdate
                         external
                         completion
+                        startupItems
                         remove
                     }
                     if let message = model.message { Text(message).font(.system(size: 12)).foregroundStyle(Palette.muted) }
@@ -408,6 +419,16 @@ struct ToolsView: View {
                 Spacer()
                 Button("Preview") { model.previewCompletion(app) }.buttonStyle(GlassButtonStyle()).disabled(model.completionBusy)
                 Button("Add") { model.installCompletion(app) }.buttonStyle(PrimaryButtonStyle()).disabled(!model.completionPreviewValid || model.completionBusy)
+            }
+        }
+    }
+
+    private var startupItems: some View {
+        tool("Startup items", "power", command: "launchctl disable gui/\(getuid())/<label>") {
+            Text("Services that start by themselves when you log in. Switch them off or on; nothing is deleted.").font(.system(size: 13)).foregroundStyle(Palette.fg2)
+            HStack {
+                Spacer()
+                Button("Manage…") { showStartup = true }.buttonStyle(PrimaryButtonStyle())
             }
         }
     }
